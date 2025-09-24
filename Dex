@@ -1,0 +1,300 @@
+// ==UserScript==
+// @name         Dex Userscript [Premium]
+// @homepageURL  https://discord.gg/gFNAH7WNZj
+// @namespace    https://tampermonkey.net/
+// @version      2.0.4
+// @description  Premium Userscript Helping you Passing The Adlink
+// @author       dex but better
+// @match        *://linkvertise.com/*/*
+// @match        *://linkvertise.com/?iwantbypass=*
+// @match        *://loot-link.com/s?*
+// @match        *://loot-links.com/s?*
+// @match        *://lootlink.org/s?*
+// @match        *://lootlinks.co/s?*
+// @match        *://lootdest.info/s?*
+// @match        *://lootdest.org/s?*
+// @match        *://lootdest.com/s?*
+// @match        *://links-loot.com/s?*
+// @match        *://linksloot.net/s?*
+// @match        *://spdmteam.com/key-system*
+// @match        *://rekonise.com/*
+// @match        *://linkunlocker.com/*
+// @match        *://bstlar.com/*
+// @match        *://mboost.me/*
+// @match        *://go.linkify.ru/*
+// @match        *://blox-script.com/get-key*
+// @match        *://paster.so/*
+// @match        *://sub2unlock.io/*
+// @match        *://sub4unlock.pro/*
+// @match        *://sub4unlock.com/*
+// @match        *://sub2unlock.com/*
+// @match        *://sub2unlock.top/*
+// @match        *://sub2unlock.me/*
+// @match        *://*.sub2get.com/*
+// @match        *://dusarisalary.com/*
+// @match        *://bloggingdaze.com/*
+// @match        *://ldnesfspublic.org/*
+// @match        *://adfoc.us/*
+// @match        *://socialwolvez.com/*
+// @match        *://boost.ink/*
+// @match        *://social-unlock.com/*
+// @match        *://mobile.codex.lol/*
+// @match        *://flux.li/android/external/*
+// @match        *://auth.platoboost.com/*
+// @match        *://auth.platoboost.click/*
+// @match        *://auth.platoboost.net/*
+// @match        *://auth.platorelay.com/*
+// @match        *://auth.platoboost.app/*
+// @match        *://keyrblx.com/*
+// @match        *://pandadevelopment.net/getkey?*
+// @match        *://krnl.cat/checkpoint/*
+// @match        *://link-unlock.com/*
+// @match        *://keyguardian.org/*
+// @match        *://link2unlock.com/*
+// @match        *://archub.dev/key-system/getkey?hwid=*
+// @match        *://deltaios-executor.com/ads.html?URL=*
+// @match        *://krnl-ios.com/ads.html?URL=*
+// @match        *://key.volcano.wtf/*
+// @match        *://tapvietcode.com/*
+// @match        *://getkey.farrghii.com/*
+// @match        *://quartyz.dev/*
+// @match        *://quartyz.com/*
+// @grant        GM.xmlHttpRequest
+// @grant        GM_xmlhttpRequest
+// @grant        GM_setClipboard
+// @grant        GM_info
+// @grant        unsafeWindow
+// @run-at       document-end
+// @connect      linkvertise.com
+// @connect      api.codex.lol
+// @connect      keyrblx.com
+// @connect      ads.luarmor.net
+// @connect      pandadevelopment.net
+// @connect      loot-link.com
+// @connect      loot-links.com
+// @connect      lootlink.org
+// @connect      lootlinks.co
+// @connect      lootdest.info
+// @connect      lootdest.org
+// @connect      lootdest.com
+// @connect      links-loot.com
+// @connect      linksloot.net
+// @connect      auth.platorelay.com
+// @connect      auth.platoboost.app
+// ==/UserScript==
+
+(function() {
+    'use strict';
+
+    // API Key validation
+    const API_KEY = prompt("Enter your Dex API Key:");
+    if (!API_KEY || !API_KEY.startsWith('Dex-')) {
+        alert('Invalid API Key! Please get a valid key from the Discord bot.');
+        return;
+    }
+
+    console.log('Dex Userscript loaded with API Key:', API_KEY);
+
+    // Bypass functions
+    function bypassLinkvertise() {
+        if (window.location.hostname.includes('linkvertise.com')) {
+            console.log('Bypassing Linkvertise...');
+            // Skip waiting time and redirect
+            setTimeout(() => {
+                const skipButton = document.querySelector('[data-qa="continue-button"]');
+                if (skipButton) {
+                    skipButton.click();
+                }
+            }, 1000);
+        }
+    }
+
+    function bypassLootLink() {
+        const lootLinkSites = ['loot-link.com', 'loot-links.com', 'lootlink.org', 'lootlinks.co', 'lootdest.info', 'lootdest.org', 'lootdest.com', 'links-loot.com', 'linksloot.net'];
+        
+        if (lootLinkSites.some(site => window.location.hostname.includes(site))) {
+            console.log('Bypassing LootLink...');
+            setTimeout(() => {
+                const continueButton = document.querySelector('.btn-primary, .continue-btn, button[type="submit"]');
+                if (continueButton) {
+                    continueButton.click();
+                }
+            }, 2000);
+        }
+    }
+
+    function bypassSub2Unlock() {
+        const sub2UnlockSites = ['sub2unlock.io', 'sub4unlock.pro', 'sub4unlock.com', 'sub2unlock.com', 'sub2unlock.top', 'sub2unlock.me', 'sub2get.com'];
+        
+        if (sub2UnlockSites.some(site => window.location.hostname.includes(site))) {
+            console.log('Bypassing Sub2Unlock...');
+            // Auto-complete subscription requirements
+            setTimeout(() => {
+                const unlockButton = document.querySelector('.unlock-button, .btn-unlock, button[onclick*="unlock"]');
+                if (unlockButton) {
+                    unlockButton.click();
+                }
+            }, 3000);
+        }
+    }
+
+    function bypassAdFocus() {
+        if (window.location.hostname.includes('adfoc.us')) {
+            console.log('Bypassing AdFoc.us...');
+            setTimeout(() => {
+                const skipButton = document.querySelector('#skip_button, .skip-btn');
+                if (skipButton) {
+                    skipButton.click();
+                }
+            }, 5000);
+        }
+    }
+
+    function bypassBoostInk() {
+        if (window.location.hostname.includes('boost.ink')) {
+            console.log('Bypassing Boost.ink...');
+            setTimeout(() => {
+                const getButton = document.querySelector('.btn-get, button[onclick*="get"]');
+                if (getButton) {
+                    getButton.click();
+                }
+            }, 2000);
+        }
+    }
+
+    // Initialize bypasses
+    function init() {
+        console.log('Dex Userscript initialized for:', window.location.hostname);
+        
+        // Show countdown timer before bypassing
+        showCountdownTimer(() => {
+            bypassLinkvertise();
+            bypassLootLink();
+            bypassSub2Unlock();
+            bypassAdFocus();
+            bypassBoostInk();
+        });
+
+        // Create floating info panel
+        createInfoPanel();
+    }
+
+    function showCountdownTimer(callback) {
+        // Create overlay
+        const overlay = document.createElement('div');
+        overlay.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999999;
+            font-family: Arial, sans-serif;
+            color: white;
+        `;
+
+        // Create countdown display
+        const countdownDisplay = document.createElement('div');
+        countdownDisplay.style.cssText = `
+            font-size: 120px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: pulse 1s ease-in-out infinite alternate;
+        `;
+
+        // Create title
+        const title = document.createElement('div');
+        title.style.cssText = `
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        `;
+        title.textContent = '🚀 Dex Bypass Initializing...';
+
+        // Create continue button (initially hidden)
+        const continueButton = document.createElement('button');
+        continueButton.style.cssText = `
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            display: none;
+        `;
+        continueButton.textContent = 'Continue to Bypassed Page';
+
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                from { transform: scale(1); }
+                to { transform: scale(1.1); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        overlay.appendChild(title);
+        overlay.appendChild(countdownDisplay);
+        overlay.appendChild(continueButton);
+        document.body.appendChild(overlay);
+
+        // Countdown logic
+        let count = 3;
+        countdownDisplay.textContent = count;
+
+        const countdownInterval = setInterval(() => {
+            count--;
+            if (count > 0) {
+                countdownDisplay.textContent = count;
+            } else {
+                clearInterval(countdownInterval);
+                countdownDisplay.textContent = '✅';
+                title.textContent = 'Ready to bypass!';
+                continueButton.style.display = 'block';
+                
+                // Button click handler
+                continueButton.onclick = () => {
+                    overlay.remove();
+                    style.remove();
+                    callback();
+                };
+            }
+        }, 1000);
+    }
+
+    function createInfoPanel() {
+        const panel = document.createElement('div');
+        panel.style.cssText = `
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            z-index: 999999;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            min-width: 200px;
+        `;
+        
+        panel.innerHTML = `
+            <div style="font-weight: bold; margin-bottom: 10px;">🚀 Dex Userscript Active</div>
+            <div>API Key: ${API_KEY.substring(0, 10)}...</div>
+            <div>Site: ${window.location.hostname}</div>
+            <div style="margin-top: 10px; font-size: 10px; opacity: 0.8;">
+                Bypass ready!
+            </div>
+        `;
